@@ -191,3 +191,17 @@ dialog::backdrop { background: #08140bd9; }
 }
 
 #world:focus-visible { outline-offset: -4px; }
+
+.start-layer:not([hidden]) ~ .field-bottom { visibility: hidden; }
+@media (max-width: 760px) {
+  .start-layer { padding: 26px 8px; }
+  .start-layer section { padding: 8px; }
+  .start-layer h1 { margin-bottom: 9px; }
+  .start-layer p:not(.eyebrow) { margin-bottom: 13px; }
+}
+@media (max-width: 380px) {
+  .masthead { gap: 7px; }
+  .brand { font-size: 1.25rem; }
+  .brand small { font-size: .49rem; }
+  .top-actions .button { font-size: .73rem; padding-inline: 6px; }
+}
