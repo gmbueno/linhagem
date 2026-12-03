@@ -3,11 +3,20 @@ export const HEIGHT = 500;
 export const POPULATION = 48;
 export const ROUND_SECONDS = 12;
 export const STEP = 1 / 30;
+export const HIGH_TRAIT = .65;
 
 export const TRAITS = [
   { key: "vision", label: "Visão", color: "#a9e681", dash: [] },
   { key: "speed", label: "Velocidade", color: "#ffc176", dash: [6, 4] },
   { key: "economy", label: "Economia", color: "#c1b2ff", dash: [2, 3] },
+];
+
+// A cor identifica a família. Os genes de cada descendente continuam sujeitos a mutação.
+export const LINEAGES = [
+  { name: "Jade", color: "#75ef9f", hue: 143, bias: { economy: .12, speed: -.06 } },
+  { name: "Coral", color: "#ff9599", hue: 356, bias: { speed: .12, economy: -.06 } },
+  { name: "Íris", color: "#c1a0ff", hue: 264, bias: { vision: .12, economy: -.06 } },
+  { name: "Safira", color: "#73d7ff", hue: 198, bias: {} },
 ];
 
 export const HABITATS = {
@@ -46,12 +55,26 @@ function average(worms) {
   ]));
 }
 
-function makeGenome(random, parent, mutation) {
+export function countLineages(worms) {
+  const population = LINEAGES.map(() => 0);
+  for (const worm of worms) {
+    if (worm.alive) population[worm.lineage]++;
+  }
+  return population;
+}
+
+function highTraits(worms) {
+  return Object.fromEntries(TRAITS.map(({ key }) => [
+    key, worms.filter(worm => worm.genes[key] >= HIGH_TRAIT).length / worms.length,
+  ]));
+}
+
+function makeGenome(random, parent, mutation, bias) {
   return Object.fromEntries(TRAITS.map(({ key }) => [
     key,
     parent
       ? clamp(parent.genes[key] + (random() * 2 - 1) * mutation, 0, 1)
-      : .1 + random() * .8,
+      : clamp(.1 + random() * .8 + (bias[key] ?? 0), 0, 1),
   ]));
 }
 
@@ -71,14 +94,15 @@ export class Habitat {
     this.food = [];
     this.worms = Array.from({ length: POPULATION }, () => this.worm());
     const genes = average(this.worms);
-    this.history = [{ generation: 0, genes, habitat }];
+    this.history = [{ generation: 0, genes, habitat, lineages: countLineages(this.worms), highTraits: highTraits(this.worms) }];
     this.baseline = genes;
     this.seedFood();
   }
 
   worm(parent) {
     const { random } = this;
-    const genes = makeGenome(random, parent, this.mutation);
+    const lineage = parent?.lineage ?? (this.nextId - 1) % LINEAGES.length;
+    const genes = makeGenome(random, parent, this.mutation, LINEAGES[lineage].bias);
     const x = 15 + random() * (WIDTH - 30);
     const y = 18 + random() * (HEIGHT - 36);
     const heading = random() * Math.PI * 2;
@@ -88,7 +112,7 @@ export class Habitat {
     ]);
     return {
       id: this.nextId++, parent: parent?.id, parentGenes: parent?.genes, generation: this.generation,
-      genes, x, y, heading, path, phase: random() * Math.PI * 2, lineage: parent?.lineage ?? random(),
+      genes, x, y, heading, path, lineage,
       trailClock: 0, energy: 48, eaten: 0, alive: true, feedFlash: 0, wander: random() * 2 - 1,
     };
   }
@@ -236,7 +260,10 @@ export class Habitat {
       previous: populationGenes,
     };
     this.worms = parents.map(parent => this.worm(parent));
-    this.history.push({ generation: this.generation, genes: average(this.worms), habitat: this.habitat });
+    this.history.push({
+      generation: this.generation, genes: average(this.worms), habitat: this.habitat,
+      lineages: countLineages(this.worms), highTraits: highTraits(this.worms),
+    });
     if (this.history.length > 85) this.history.shift();
   }
 }

@@ -29,5 +29,7 @@ Sirva a pasta do projeto com `python3 -m http.server 8000` e abra [localhost:800
 
 - **Jogar / Pausar** ou **Espaço**. Escolha **1×, 2×, 4× ou 8×** para alterar o ritmo. **N** avança uma geração e pausa. **F** alterna a tela cheia quando o navegador permite.
 - **Soltar alimento** libera uma reserva por geração. Escolha a posição na arena ou pressione **Enter** com a arena focada para colocar no centro.
-- **Desafio de escassez**. Termine uma rodada inteira em Escassez com seleção por energia ligada, pelo menos 36 sobreviventes e uma média de Economia na prole pelo menos 8 pontos acima da geração 0. Você pode continuar jogando depois de concluir a meta.
+- **Missão Da seca à chuva**. Primeiro, termine uma rodada inteira em Escassez com pelo menos 36 sobreviventes e eleve a Economia média da prole em 8 pontos em relação à geração 0. Depois, leve a mesma colônia para Abundância e mantenha 44 sobreviventes e 5,5 alimentos coletados por verme por duas rodadas seguidas. A seleção por energia precisa estar ligada durante as rodadas da missão.
+- As quatro cores identificam famílias e são herdadas. Clique numa família para vê-la em destaque. As famílias começam com tendências diferentes, e a mutação pode alterar essas características ao longo da partida.
+- O placar na arena mostra a porcentagem de indivíduos nascidos com cada gene em pelo menos 65 de 100, além da mudança em pontos percentuais em relação à geração anterior. Clique em um gene para destacar os vermes que têm valor alto na arena. O painel lateral mostra as médias dos genes.
 - Em **Genes**, compare a colônia com a fundadora ou selecione um verme para ver as diferenças em relação ao progenitor.

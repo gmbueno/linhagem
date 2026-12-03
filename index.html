@@ -43,6 +43,10 @@
             <div class="progress" id="progress" role="progressbar" aria-label="Progresso da geração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
           </div>
         </header>
+        <section class="arena-evolution" aria-labelledby="evolution-title">
+          <div class="evolution-head"><h2 id="evolution-title">Evolução ao vivo</h2><p id="evolution-comparison">Médias dos genes iniciais</p></div>
+          <div class="evolution-traits" id="evolution-traits"></div>
+        </section>
         <div class="field" id="field">
           <canvas id="world" tabindex="0" aria-label="Arena. Com Soltar alimento ativado, pressione Enter para colocar a reserva no centro."></canvas>
           <div class="field-top">
@@ -54,16 +58,23 @@
             <section aria-labelledby="start-title">
               <p class="eyebrow" id="start-label">Seleção natural</p>
               <h1 id="start-title">Faça sua colônia evoluir.</h1>
-              <p id="start-message">Escolha o habitat. A cada rodada, os vermes que sobrevivem passam seus genes adiante.</p>
-              <button class="button primary" type="button" id="start">▶ Jogar</button>
+              <p id="start-message">Quatro linhagens disputam alimento. Mude o habitat e acompanhe quem deixa descendentes.</p>
+              <div class="start-actions">
+                <button class="button primary" type="button" id="start-mission">▶ Jogar missão</button>
+                <button class="button quiet" type="button" id="start">Jogar livre</button>
+              </div>
             </section>
           </div>
           <div class="field-bottom">
-            <div class="field-legend"><span><i></i> Vermes</span><span><i></i> Alimento</span></div>
+            <div class="field-legend"><span><i></i> Alimento</span></div>
             <button class="button field-action" id="feed" type="button" aria-pressed="false"><span aria-hidden="true">✦</span> Soltar alimento <b id="food-stock">1</b></button>
           </div>
         </div>
 
+        <section class="arena-lineages" aria-label="Linhagens vivas na arena">
+          <div><h2>Linhagens</h2><span id="lineage-caption">Vivos por família</span></div>
+          <div class="lineage-buttons" id="lineage-buttons"></div>
+        </section>
         <div class="transport">
           <button class="button primary play" type="button" id="play" title="Pausar ou continuar (Espaço)"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Jogar</span></button>
           <fieldset class="rate">
@@ -101,14 +112,19 @@
             </label>
           </details>
         </section>
-        <section class="panel mission" id="mission">
-          <div class="mission-heading"><span class="eyebrow">Desafio</span><span id="mission-state">Em aberto</span></div>
-          <h2>Sobreviva à escassez</h2>
-          <p>Jogue uma geração inteira em Escassez com a seleção por energia ativada e alcance as duas metas:</p>
-          <ul>
-            <li><span>Sobreviventes ao fim da rodada</span><strong id="mission-survival">— / 36</strong></li>
-            <li><span>Economia acima da média inicial</span><strong id="mission-economy">0 / +8 pts</strong></li>
+        <section class="panel mission" id="mission" aria-labelledby="mission-title">
+          <div class="mission-heading"><span class="eyebrow">Missão</span><span id="mission-state">Etapa 1 de 2</span></div>
+          <h2 id="mission-title">Da seca à chuva</h2>
+          <p id="mission-story">Leve a mesma colônia da falta de alimento à recuperação. O habitat muda. A colônia carrega os genes que herdou.</p>
+          <ol class="mission-stages" id="mission-stages"><li>1. Seca</li><li>2. Recuperação</li></ol>
+          <p id="mission-goal"></p>
+          <ul class="mission-checks">
+            <li><span>Sobreviventes ao fim da rodada</span><strong id="mission-survival"></strong></li>
+            <li><span id="mission-metric"></span><strong id="mission-score"></strong></li>
+            <li id="mission-streak-row" hidden><span>Rodadas seguidas nas metas</span><strong id="mission-streak"></strong></li>
           </ul>
+          <p id="mission-feedback" class="detail" hidden></p>
+          <button class="button mission-action" type="button" id="mission-action">Entrar na seca</button>
         </section>
         <section class="panel scanner" id="ficha" aria-labelledby="scanner-title">
           <div class="scanner-heading"><h2 id="scanner-title">Genes</h2><div class="scanner-controls" aria-label="O que analisar">
@@ -145,7 +161,7 @@
       <ol>
         <li><strong>Controle o habitat.</strong> Escolha quanto alimento aparece. Use <em>Soltar alimento</em> e toque na arena para posicionar uma reserva por geração.</li>
         <li><strong>Deixe os vermes competir.</strong> Mais visão e velocidade ajudam a encontrar comida, mas gastam energia. Economia poupa energia e reduz a velocidade de movimento.</li>
-        <li><strong>Veja os descendentes.</strong> Os sobreviventes passam seus genes adiante. Com a seleção ativada, quem acumula energia tende a ter mais filhos. Mutações fazem os filhos variarem.</li>
+        <li><strong>Veja os descendentes.</strong> Os sobreviventes passam seus genes adiante. Os filhos conservam a cor da família e podem nascer com genes diferentes por mutação. O placar acima da arena compara a frequência de genes altos com a geração anterior. Clique em um gene ou numa família para destacá-los na arena.</li>
       </ol>
       <p class="detail"><kbd>Espaço</kbd> Pausa · <kbd>N</kbd> Próxima geração · <kbd>F</kbd> Tela cheia</p>
       <p class="detail">Simulação fictícia inspirada em modelos educacionais do <a href="https://www.biointeractive.org/classroom-resources/making-fittest-natural-selection-and-adaptation">HHMI BioInteractive</a> e <a href="https://ccl.northwestern.edu/netlogo/models/WolfSheepSimple3">NetLogo</a>.</p>

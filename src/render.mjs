@@ -1,4 +1,4 @@
-import { HABITATS, HEIGHT, randomStream, TRAITS, WIDTH } from "./model.mjs";
+import { HABITATS, HEIGHT, LINEAGES, randomStream, TRAITS, WIDTH } from "./model.mjs";
 
 const earth = {
   equilibrio: { background: "#21392a", glow: "#73945a", tint: "#aec19b" },
@@ -91,8 +91,7 @@ function substrate(habitat) {
 }
 
 function wormColor(worm, lightness) {
-  const hue = 38 + worm.lineage * 107;
-  return "hsl(" + hue + " 46% " + lightness + "%)";
+  return "hsl(" + LINEAGES[worm.lineage].hue + " 84% " + lightness + "%)";
 }
 
 function paintWorm(context, worm, path = worm.path) {
@@ -112,7 +111,7 @@ function paintWorm(context, worm, path = worm.path) {
   for (let index = count - 1; index > 0; index--) {
     const taper = Math.sin((1 - index / count) * 1.94) * .89 + .09;
     context.lineWidth = .65 + width * taper;
-    context.strokeStyle = wormColor(worm, 44 + (1 - index / count) * 28 + (index % 3 === 0 ? 8 : 0));
+    context.strokeStyle = wormColor(worm, 51 + (1 - index / count) * 19 + (index % 3 === 0 ? 8 : 0));
     context.beginPath();
     context.moveTo(path[index][0], path[index][1]);
     context.lineTo(path[index - 1][0], path[index - 1][1]);
@@ -125,14 +124,17 @@ function paintWorm(context, worm, path = worm.path) {
   context.fill();
 }
 
-export function drawWorld(canvas, model, selectedId, clock) {
+export function drawWorld(canvas, model, selectedId, { inFocus, birth = 0 }) {
+  const clock = model.elapsed;
   const { context, width, height } = surface(canvas);
   if (!width || !height) return;
   context.save();
   context.scale(width / WIDTH, height / HEIGHT);
   context.drawImage(substrate(model.habitat), 0, 0, WIDTH, HEIGHT);
 
-  const selected = model.worms.find(worm => worm.id === selectedId && worm.alive);
+  const selected = model.worms.find(worm => (
+    worm.id === selectedId && worm.alive && inFocus(worm)
+  ));
   if (selected) {
     const reach = 27 + selected.genes.vision * 151;
     const haze = context.createRadialGradient(selected.x, selected.y, 0, selected.x, selected.y, reach);
@@ -163,6 +165,14 @@ export function drawWorld(canvas, model, selectedId, clock) {
   model.worms.forEach(worm => {
     if (!worm.alive) return;
     const path = [[worm.x, worm.y], ...worm.path];
+    context.globalAlpha = inFocus(worm) ? 1 : .16;
+    if (birth) {
+      context.strokeStyle = LINEAGES[worm.lineage].color + Math.round(birth * 128).toString(16).padStart(2, "0");
+      context.lineWidth = 1.4;
+      context.beginPath();
+      context.arc(worm.x, worm.y, 6 + (1 - birth) * 20, 0, Math.PI * 2);
+      context.stroke();
+    }
     if (worm.feedFlash > 0) {
       context.strokeStyle = "rgba(238, 215, 148, " + worm.feedFlash * .58 + ")";
       context.lineWidth = 1.2;
@@ -172,6 +182,7 @@ export function drawWorld(canvas, model, selectedId, clock) {
     }
     paintWorm(context, worm, path);
   });
+  context.globalAlpha = 1;
   if (selected) {
     context.strokeStyle = "#f2f4d4";
     context.lineWidth = 1.5;
