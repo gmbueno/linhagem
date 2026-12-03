@@ -216,9 +216,9 @@ export function drawChart(canvas, history) {
   context.textBaseline = "middle";
   context.textAlign = "right";
   for (const tick of [0, .25, .5, .75, 1]) {
-    context.fillStyle = "#5d6856";
+    context.fillStyle = "#b4c4b3";
     context.fillText(String(tick * 100), left - 9, y(tick));
-    context.strokeStyle = "#dde3d6";
+    context.strokeStyle = "#3c5141";
     context.lineWidth = 1;
     context.beginPath();
     context.moveTo(left, y(tick) + .5);
@@ -226,7 +226,7 @@ export function drawChart(canvas, history) {
     context.stroke();
   }
   context.textAlign = "center";
-  context.fillStyle = "#5d6856";
+  context.fillStyle = "#b4c4b3";
   const labelCount = Math.min(end - start, width < 420 ? 4 : 6);
   const labels = labelCount ? Array.from({ length: labelCount + 1 }, (_, i) => Math.round(start + (end - start) * i / labelCount)) : [start];
   labels.forEach(value => context.fillText("G" + value, x(value), bottom + 15));

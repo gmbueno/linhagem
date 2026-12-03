@@ -5,9 +5,9 @@ export const ROUND_SECONDS = 12;
 export const STEP = 1 / 30;
 
 export const TRAITS = [
-  { key: "vision", label: "Visão", color: "#2d764c", dash: [] },
-  { key: "speed", label: "Velocidade", color: "#a25225", dash: [6, 4] },
-  { key: "economy", label: "Economia", color: "#625a9a", dash: [2, 3] },
+  { key: "vision", label: "Visão", color: "#a9e681", dash: [] },
+  { key: "speed", label: "Velocidade", color: "#ffc176", dash: [6, 4] },
+  { key: "economy", label: "Economia", color: "#c1b2ff", dash: [2, 3] },
 ];
 
 export const HABITATS = {
@@ -83,7 +83,8 @@ export class Habitat {
     const y = 18 + random() * (HEIGHT - 36);
     const heading = random() * Math.PI * 2;
     const path = Array.from({ length: 19 }, (_, index) => [
-      x - Math.cos(heading) * index * 3.2, y - Math.sin(heading) * index * 3.2,
+      x - Math.cos(heading) * index * 3.2 + Math.sin(heading) * Math.sin(index / 4) * 5,
+      y - Math.sin(heading) * index * 3.2 - Math.cos(heading) * Math.sin(index / 4) * 5,
     ]);
     return {
       id: this.nextId++, parent: parent?.id, parentGenes: parent?.genes, generation: this.generation,
@@ -119,6 +120,19 @@ export class Habitat {
       size: .65 + random() * .8,
       phase: random() * Math.PI * 2,
     });
+  }
+
+  addSupply(x, y) {
+    for (let index = 0; index < 10; index++) {
+      const angle = this.random() * Math.PI * 2;
+      const radius = Math.sqrt(this.random()) * 36;
+      this.food.push({
+        x: clamp(x + Math.cos(angle) * radius, 7, WIDTH - 7),
+        y: clamp(y + Math.sin(angle) * radius, 7, HEIGHT - 7),
+        size: 1.05 + this.random() * .55,
+        phase: this.random() * Math.PI * 2,
+      });
+    }
   }
 
   tick(seconds = STEP) {

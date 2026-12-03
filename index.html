@@ -3,74 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ee">
-  <meta name="description" content="Um laboratório interativo de evolução. Observe vermes virtuais, mude o ambiente e acompanhe a seleção natural em tempo real.">
-  <meta property="og:title" content="Linhagem — Laboratório de evolução">
-  <meta property="og:description" content="Mude o ambiente e veja o que passa de geração em geração.">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Comande o habitat de uma colônia de vermes e acompanhe a evolução dos seus genes a cada geração.">
+  <meta property="og:title" content="Linhagem — Jogo de evolução">
+  <meta property="og:description" content="Comande o habitat. Veja a colônia evoluir, geração a geração.">
   <meta property="og:url" content="https://gmbueno.github.io/linhagem/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gmbueno.github.io/linhagem/social.png">
-  <meta property="og:image:alt" content="Linhagem, com vermes verdes e dourados em um habitat virtual.">
+  <meta property="og:image:alt" content="A arena e os controles do jogo Linhagem.">
   <link rel="canonical" href="https://gmbueno.github.io/linhagem/">
-  <title>Linhagem — Laboratório de evolução</title>
+  <title>Linhagem — Jogo de evolução</title>
   <link rel="icon" href="./icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#experimento">Ir ao experimento</a>
-  <header class="masthead wrap">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Linhagem<span class="brand-dot">.</span></a>
-    <nav aria-label="Navegação principal">
-      <a href="#experimento">Experimento</a>
-      <a href="#metodo">Como funciona</a>
-      <a class="code-link" href="https://github.com/gmbueno/linhagem">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
+  <a class="skip" href="#partida">Ir à partida</a>
+  <header class="masthead shell">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Linhagem<small>Jogo de evolução</small></span></a>
+    <div class="top-actions">
+      <button type="button" class="button quiet" id="fullscreen" title="Tela cheia (F)" aria-label="Tela cheia"><span aria-hidden="true">⛶</span></button>
+      <button type="button" class="button quiet" id="help">Como jogar</button>
+      <button type="button" class="button quiet" id="reset" title="Reinicia com o mesmo habitat, ajustes e genes iniciais"><span aria-hidden="true">↺</span> Reiniciar</button>
+    </div>
   </header>
-  <main class="wrap">
-    <section class="intro" aria-labelledby="title">
-      <div>
-        <p class="eyebrow intro-label"><span></span> Laboratório de evolução</p>
-        <h1 id="title">O que a vida<br><em>passa adiante.</em></h1>
-      </div>
-      <div class="intro-aside">
-        <p>Vermes virtuais disputam alimento, gastam energia e deixam descendentes. Mude o ambiente e veja quais traços ganham espaço a cada geração.</p>
-        <a href="#experimento" class="text-link">Explorar o laboratório <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-    <section id="experimento" aria-label="Experimento de evolução">
-      <div class="lab-grid">
-        <article class="arena" aria-labelledby="arena-title">
-          <header class="arena-header">
-            <div><p class="eyebrow arena-label">Cultivo virtual</p><h2 id="arena-title">O habitat</h2></div>
-            <p class="status" id="status" data-state="running"><span></span><b>Em curso</b></p>
-          </header>
-          <div class="field" id="field">
-            <canvas id="world" aria-label="Habitat animado. Use o botão Próximo verme para explorar os indivíduos com o teclado."></canvas>
-            <div class="field-corner corner-nw" aria-hidden="true"></div><div class="field-corner corner-ne" aria-hidden="true"></div>
-            <div class="field-corner corner-sw" aria-hidden="true"></div><div class="field-corner corner-se" aria-hidden="true"></div>
-            <div class="field-tag" id="field-tag">Geração 0</div>
-            <div class="field-legend"><span><i></i> Verme</span><span><i></i> Alimento</span></div>
-          </div>
-          <div class="progress-wrap">
+
+  <main class="shell game" id="partida">
+    <div class="game-grid">
+      <section class="arena" aria-label="Arena">
+        <header class="arena-hud">
+          <div class="counter"><span>Geração</span><strong id="generation">0</strong></div>
+          <div class="counter"><span>Vermes vivos</span><strong id="population">48</strong></div>
+          <div class="counter"><span>Alimento</span><strong id="food-count">—</strong></div>
+          <div class="round-clock">
+            <div><span>Fim da geração</span><b id="round-time">12 s</b></div>
             <div class="progress" id="progress" role="progressbar" aria-label="Progresso da geração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
           </div>
-          <div class="arena-bottom">
-            <div><span>Geração</span><strong id="generation">0</strong></div>
-            <div><span>População</span><strong id="population">48</strong></div>
-            <div><span>Alimentos</span><strong id="food-count">—</strong></div>
-            <p>Clique em um verme<br>para ver seus genes.</p>
-            <a href="#ficha" class="arena-jump">Ver genes <span aria-hidden="true">↓</span></a>
+        </header>
+        <div class="field" id="field">
+          <canvas id="world" tabindex="0" aria-label="Arena. Com Soltar alimento ativado, pressione Enter para colocar a reserva no centro."></canvas>
+          <div class="field-top">
+            <div class="status" id="status" data-state="ready"><i></i><b>Pronto</b></div>
+            <div class="field-tag" id="field-tag">Equilíbrio</div>
           </div>
-        </article>
-        <aside class="panel controls" aria-labelledby="control-title">
-          <div class="panel-heading">
-            <p class="eyebrow">Controles</p>
-            <h2 id="control-title">O experimento</h2>
+          <div class="field-toast" id="field-toast" hidden><strong></strong><span></span></div>
+          <div class="start-layer" id="start-layer">
+            <section aria-labelledby="start-title">
+              <p class="eyebrow" id="start-label">Seleção natural</p>
+              <h1 id="start-title">Faça sua colônia evoluir.</h1>
+              <p id="start-message">Escolha o habitat. A cada rodada, os vermes que sobrevivem passam seus genes adiante.</p>
+              <button class="button primary" type="button" id="start">▶ Jogar</button>
+            </section>
           </div>
+          <div class="field-bottom">
+            <div class="field-legend"><span><i></i> Vermes</span><span><i></i> Alimento</span></div>
+            <button class="button field-action" id="feed" type="button" aria-pressed="false"><span aria-hidden="true">✦</span> Soltar alimento <b id="food-stock">1</b></button>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="button primary play" type="button" id="play" title="Pausar ou continuar (Espaço)"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Jogar</span></button>
+          <fieldset class="rate">
+            <legend>Ritmo</legend>
+            <div id="speeds">
+              <label><input type="radio" name="speed" value="1"><span>1×</span></label>
+              <label><input type="radio" name="speed" value="2" checked><span>2×</span></label>
+              <label><input type="radio" name="speed" value="4"><span>4×</span></label>
+              <label><input type="radio" name="speed" value="8"><span>8×</span></label>
+            </div>
+          </fieldset>
+          <button class="button quiet advance" type="button" id="advance" title="Avançar 1 geração (N)">Avançar 1 geração <span aria-hidden="true">»</span></button>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="Colônia e habitat">
+        <section class="panel environment">
           <fieldset>
             <legend>Habitat</legend>
             <div class="environments" id="environments">
@@ -78,65 +87,69 @@
               <label><input type="radio" name="habitat" value="escassez"><span>Escassez</span></label>
               <label><input type="radio" name="habitat" value="abundancia"><span>Abundância</span></label>
             </div>
-            <p class="control-note" id="habitat-note">Alimento se renova em vários pontos do habitat.</p>
+            <p class="detail" id="habitat-note"></p>
           </fieldset>
-          <div class="mutation">
-            <label for="mutation">Intensidade da mutação <output id="mutation-value" for="mutation">12%</output></label>
-            <input type="range" id="mutation" min="0" max="30" value="12" aria-describedby="mutation-note">
-            <p class="control-note" id="mutation-note">Variação máxima na escala de cada gene.</p>
-          </div>
-          <label class="selection">
-            <span><strong>Seleção por energia</strong><small id="selection-note">Mais energia, mais chance de deixar descendentes.</small></span>
-            <input type="checkbox" role="switch" id="selection" checked aria-describedby="selection-note"><i aria-hidden="true"></i>
-          </label>
-          <div class="transport">
-            <div class="play-row">
-              <button type="button" id="play" class="button primary"><span aria-hidden="true" id="play-icon">Ⅱ</span><span id="play-label">Pausar</span></button>
-              <button type="button" id="reset" class="button secondary"><span aria-hidden="true">↺</span> Reiniciar</button>
+          <details class="settings">
+            <summary>Ajustes de genética</summary>
+            <div class="mutation">
+              <label for="mutation">Limite da mutação <output id="mutation-value" for="mutation">±12 pts</output></label>
+              <input type="range" id="mutation" min="0" max="30" value="12">
             </div>
-            <div class="speed-row"><label for="speed">Ritmo</label><select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
-              <button type="button" id="advance" class="button text-button">Avançar 1 geração <span aria-hidden="true">›</span></button>
-            </div>
+            <label class="selection">
+              <span>Seleção por energia<small id="selection-note">Mais energia, mais chance de reproduzir.</small></span>
+              <input type="checkbox" role="switch" id="selection" checked aria-describedby="selection-note"><i aria-hidden="true"></i>
+            </label>
+          </details>
+        </section>
+        <section class="panel mission" id="mission">
+          <div class="mission-heading"><span class="eyebrow">Desafio</span><span id="mission-state">Em aberto</span></div>
+          <h2>Sobreviva à escassez</h2>
+          <p>Jogue uma geração inteira em Escassez com a seleção por energia ativada e alcance as duas metas:</p>
+          <ul>
+            <li><span>Sobreviventes ao fim da rodada</span><strong id="mission-survival">— / 36</strong></li>
+            <li><span>Economia acima da média inicial</span><strong id="mission-economy">0 / +8 pts</strong></li>
+          </ul>
+        </section>
+        <section class="panel scanner" id="ficha" aria-labelledby="scanner-title">
+          <div class="scanner-heading"><h2 id="scanner-title">Genes</h2><div class="scanner-controls" aria-label="O que analisar">
+            <button type="button" class="button" id="show-colony" aria-pressed="true">Colônia</button>
+            <button type="button" class="button" id="show-specimen" aria-pressed="false">Verme</button>
+          </div></div>
+          <div id="colony">
+            <p class="detail">Média da colônia e mudança desde o início.</p>
+            <div class="genes" id="trait-legend"></div>
+            <p class="detail round-report" id="round-report">Avance uma geração para ver o resultado da seleção.</p>
           </div>
-        </aside>
-      </div>
-      <div class="analysis-grid">
-        <section class="panel history" aria-labelledby="history-title">
-          <header class="history-header">
-            <div><p class="eyebrow">Genética da população</p><h2 id="history-title">Traços ao longo do tempo</h2></div>
-            <span class="history-tag">MÉDIA DOS GENES</span>
-          </header>
-          <div class="trait-legend" id="trait-legend"></div>
-          <div class="chart-box"><canvas id="chart" role="img" aria-label="Evolução das médias dos três genes"></canvas></div>
-          <p class="chart-note" id="chart-note">A geração 0 é a referência. O próximo ponto aparece quando os descendentes nascem.</p>
-          <div class="selection-result" id="selection-result" hidden>
-            <p id="selection-description"></p>
-            <dl><div><dt>Coleta por verme</dt><dd id="round-harvest"></dd></div><div><dt>Sobrevivência</dt><dd id="round-survival"></dd></div></dl>
+          <div id="specimen" hidden>
+            <div class="specimen-identity"><canvas id="specimen-art" aria-hidden="true"></canvas><div><strong id="specimen-name"></strong><small id="specimen-origin"></small></div></div>
+            <div class="genes" id="genes"></div>
+            <p class="detail round-report" id="specimen-note"></p>
+            <button type="button" class="button quiet next" id="next-worm">Próximo verme <span aria-hidden="true">›</span></button>
           </div>
         </section>
-        <section class="panel specimen" id="ficha" aria-labelledby="specimen-title">
-          <header><p class="eyebrow">Ficha individual</p><h2 id="specimen-title">Conheça um verme</h2></header>
-          <div class="specimen-identity">
-            <div class="specimen-art"><canvas id="specimen-art" aria-hidden="true"></canvas></div>
-            <div><strong id="specimen-name">Verme 01</strong><small id="specimen-origin">Geração 0 · fundador</small></div>
-          </div>
-          <div class="genes" id="genes"></div>
-          <p class="specimen-note" id="specimen-note">As barras mostram o valor de cada gene, numa escala de 0 a 100.</p>
-          <button type="button" id="next-worm" class="button secondary specimen-button">Próximo verme <span aria-hidden="true">›</span></button>
-        </section>
-      </div>
-      <p id="announcement" class="sr-only" role="status"></p>
-    </section>
-    <section id="metodo" class="method" aria-labelledby="method-title">
-      <div class="method-heading"><p class="eyebrow">Como funciona</p><h2 id="method-title">A vantagem depende do ambiente.</h2></div>
-      <div class="method-content">
-        <div><h3>Os genes têm um custo</h3><p>Mais visão ajuda a encontrar comida e mais velocidade ajuda a chegar primeiro. As duas gastam energia. Economia reduz o gasto em repouso, mas limita o ritmo em movimento.</p></div>
-        <div><h3>Quem deixa descendentes?</h3><p>No fim de cada rodada, os sobreviventes geram a nova população. Com seleção ligada, quem acumulou mais energia tem maior chance de reproduzir. Os filhos herdam os genes de um único progenitor, com pequenas variações aleatórias.</p></div>
-        <div><h3>Experimente comparar</h3><p>Avance algumas gerações em escassez e anote quais genes mudaram. Reinicie para repetir a população inicial, desligue a seleção por energia e compare. No modo sorteio, todos os sobreviventes têm a mesma chance de reprodução.</p></div>
-        <p class="references">Modelo didático com vermes fictícios. Referências em <a href="https://www.biointeractive.org/classroom-resources/making-fittest-natural-selection-and-adaptation">HHMI BioInteractive</a> e <a href="https://ccl.northwestern.edu/netlogo/models/WolfSheepSimple3">NetLogo</a>.</p>
-      </div>
-    </section>
+      </aside>
+    </div>
+
+    <details class="history panel" id="history">
+      <summary><span>Histórico da evolução</span><small>Visão · Velocidade · Economia</small></summary>
+      <div class="history-content"><canvas id="chart" role="img" aria-label="Evolução das médias dos três genes"></canvas>
+      <p class="detail" id="chart-note">O próximo ponto aparece quando os descendentes nascem.</p></div>
+    </details>
+    <p id="announcement" class="sr-only" role="status"></p>
   </main>
-  <footer class="wrap footer"><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Linhagem<span class="brand-dot">.</span></a><p>Um experimento de G. M. Bueno</p><a href="https://github.com/gmbueno/linhagem">Código-fonte <span aria-hidden="true">↗</span></a></footer>
+  <footer class="shell footer"><span>Linhagem · G. M. Bueno</span><a href="https://github.com/gmbueno/linhagem">GitHub ↗</a></footer>
+
+  <dialog id="instructions" aria-labelledby="help-title">
+    <div class="dialog-content">
+      <div class="dialog-heading"><h2 id="help-title">Como jogar</h2><form method="dialog"><button class="button quiet" aria-label="Fechar">✕</button></form></div>
+      <ol>
+        <li><strong>Controle o habitat.</strong> Escolha quanto alimento aparece. Use <em>Soltar alimento</em> e toque na arena para posicionar uma reserva por geração.</li>
+        <li><strong>Deixe os vermes competir.</strong> Mais visão e velocidade ajudam a encontrar comida, mas gastam energia. Economia poupa energia e reduz a velocidade de movimento.</li>
+        <li><strong>Veja os descendentes.</strong> Os sobreviventes passam seus genes adiante. Com a seleção ativada, quem acumula energia tende a ter mais filhos. Mutações fazem os filhos variarem.</li>
+      </ol>
+      <p class="detail"><kbd>Espaço</kbd> Pausa · <kbd>N</kbd> Próxima geração · <kbd>F</kbd> Tela cheia</p>
+      <p class="detail">Simulação fictícia inspirada em modelos educacionais do <a href="https://www.biointeractive.org/classroom-resources/making-fittest-natural-selection-and-adaptation">HHMI BioInteractive</a> e <a href="https://ccl.northwestern.edu/netlogo/models/WolfSheepSimple3">NetLogo</a>.</p>
+    </div>
+  </dialog>
 </body>
 </html>

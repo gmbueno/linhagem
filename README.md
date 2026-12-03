@@ -24,3 +24,10 @@ Sirva a pasta do projeto com `python3 -m http.server 8000` e abra [localhost:800
 
 - [HHMI BioInteractive — The Making of the Fittest](https://www.biointeractive.org/classroom-resources/making-fittest-natural-selection-and-adaptation)
 - [NetLogo — Wolf Sheep Simple 3](https://ccl.northwestern.edu/netlogo/models/WolfSheepSimple3)
+
+## Controles do jogo
+
+- **Jogar / Pausar** ou **Espaço**. Escolha **1×, 2×, 4× ou 8×** para alterar o ritmo. **N** avança uma geração e pausa. **F** alterna a tela cheia quando o navegador permite.
+- **Soltar alimento** libera uma reserva por geração. Escolha a posição na arena ou pressione **Enter** com a arena focada para colocar no centro.
+- **Desafio de escassez**. Termine uma rodada inteira em Escassez com seleção por energia ligada, pelo menos 36 sobreviventes e uma média de Economia na prole pelo menos 8 pontos acima da geração 0. Você pode continuar jogando depois de concluir a meta.
+- Em **Genes**, compare a colônia com a fundadora ou selecione um verme para ver as diferenças em relação ao progenitor.
